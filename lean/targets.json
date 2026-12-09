@@ -24,6 +24,30 @@
           "value": "该问题考察非星树上的极值结论能否推广到图及其补图均连通的情形。比较的量是拉普拉斯量子游走长期返回各起点的概率之和。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 4 the double star is P₄ and its complement is again a path on four vertices. At all orders a repeated eigenvalue is grouped before squaring the full projector.",
+        "correspondence": {
+          "conclusion": "Every competing graph has Laplacian laziness at most that of DS(n − 3, 1), allowing equality at the maximum.",
+          "correspondence": "Relabeling onto Fin n conjugates each Laplacian and projector by a permutation matrix, leaving the trace of the summed entrywise squares invariant. The bound is attained by the comparison graph if the proposition holds.",
+          "definitions": "Use the real Laplacian D minus A and the orthogonal projector onto each full eigenspace. Take the trace of their summed Hadamard squares. The double star has n − 3 leaves at one center and one leaf at the other.",
+          "hypotheses": "Each n is at least four. Each competing graph is finite, simple, undirected and unweighted on n vertices. The graph and its complement must both be connected.",
+          "reviewer": "site-review-E_v_GuIRbNzkDtp25r1wOIa-l-GtEzULUmDYVItMAyo",
+          "scope": "The goal is the full question in §8(i) across all eligible graphs. The tree result and the later refutation have separate attributions. The path minimum in §8(ii) and the other future-work questions are independent.",
+          "source_statement": "Amulya Mohan, Christino Tamon, Yichi Xu and Hanmeng Zhan, Laziness of Quantum Walks on Graphs, arXiv:2608.20739v1, §8(i), printed and PDF p. 46. The laziness definition is on p. 2 and the double star is defined on p. 14."
+        },
+        "dependencies": "The frozen target uses Mathlib finite simple graphs, the real Laplacian, Hermitian spectral data, matrix outer products, Hadamard multiplication and trace.",
+        "domains": "The order n is a natural number with n at least four. Graphs have carrier Fin n and the Laplacian, projections and laziness values are real.",
+        "evidence": {
+          "audit_sha256": "fe67c1d404bfa89f407ea955c3afb7ff49a6581dad579995d88d6c55bde2f5c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c19c1e6cf1f26ea3df09cdd3582fbb0675a0d03fcd37a4022287e43ad332de9c"
+        },
+        "nonvacuity": "The labeled double star is connected by its center edge. In its complement the first center is joined to the opposite leaf, which joins the first center's leaves, each adjacent to the second center.",
+        "preparer": "site-publication-d3747b5ac2f9689865d7f1269c47955bce74d828",
+        "reviewer": "site-review-E_v_GuIRbNzkDtp25r1wOIa-l-GtEzULUmDYVItMAyo",
+        "source_sha256": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb",
+        "target_digest": "c855a58bc3f4ef737e07932c5c9706808cbe7a75c38bd2421f45371f4a4db7f1"
+      },
       "source": {
         "authors": [
           "Amulya Mohan",
@@ -37,7 +61,7 @@
         "revision": "d3747b5ac2f9689865d7f1269c47955bce74d828",
         "sha256": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c855a58bc3f4ef737e07932c5c9706808cbe7a75c38bd2421f45371f4a4db7f1"
     }
   }
