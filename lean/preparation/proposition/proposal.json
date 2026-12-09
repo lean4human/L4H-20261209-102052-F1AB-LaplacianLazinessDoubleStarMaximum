@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 4$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which both the graph and its complement are connected",
+      "id": "graph-and-complement-connectivity",
+      "lean_fragment": "G.Connected → Gᶜ.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The double star $DS(n-3,1)$ consists of two adjacent centers with $n-3$ leaves attached to one center and one leaf attached to the other.",
+      "id": "double-star",
+      "lean_fragment": "  SimpleGraph.fromRel fun i j =>\n    (i.val < n - 3 ∧ j.val = n - 3) ∨\n    (i.val = n - 3 ∧ j.val = n - 2) ∨\n    (i.val = n - 2 ∧ j.val = n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, let $L=D-A$ be its Laplacian, with degree matrix $D$ and adjacency matrix $A$.",
+      "id": "real-graph-laplacian",
+      "lean_fragment": "  let A := G.lapMatrix ℝ\n  let hA : A.IsHermitian := G.isHermitian_lapMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each distinct eigenvalue $\\lambda$ of $L$, let $E_\\lambda$ be the orthogonal projector onto the full $\\lambda$-eigenspace.",
+      "id": "full-eigenspace-projectors",
+      "lean_fragment": "  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = θ,\n    vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Laplacian laziness is the unnormalized trace of the average mixing matrix, $\\operatorname{tr}(G)=\\sum_{u\\in V(G)}\\sum_\\lambda (E_\\lambda)_{uu}^{\\,2}$.",
+      "id": "average-mixing-trace",
+      "lean_fragment": "  exact Matrix.trace (∑ θ ∈ univ.image hA.eigenvalues,\n    laplacianProjector G θ ⊙ laplacianProjector G θ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does every such graph $G$ satisfy $\\operatorname{tr}(G)\\le \\operatorname{tr}(DS(n-3,1))$?",
+      "id": "weak-maximum-comparison",
+      "lean_fragment": "    G.Connected → Gᶜ.Connected → laplacianLaziness G ≤ laplacianLaziness (unbalancedDoubleStar n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d3747b5ac2f9689865d7f1269c47955bce74d828",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the weak Laplacian laziness comparison for every eligible graph at every order at least four, using full eigenspace projectors and the unnormalized trace.",
+      "credit": "Amulya Mohan, Christino Tamon, Yichi Xu and Hanmeng Zhan pose the question in §8(i), compute the double-star value in Theorem 5.2 and prove the extremum among trees other than the star in Theorem 6.25. TrureTuring gives the subsequent nineteen-vertex counterexample.",
+      "motivation": "The authors ask whether the tree extremum for the double star extends to all graphs of that order whose graph and complement are connected.",
+      "statement": "For every integer $n\\ge 4$, does the double star $DS(n-3,1)$ maximize Laplacian laziness among simple graphs on $n$ vertices for which both the graph and its complement are connected? In other words, does every such graph $G$ satisfy $\\operatorname{tr}(G)\\le \\operatorname{tr}(DS(n-3,1))$?",
+      "title": "Mohan–Tamon–Xu–Zhan Question 8(i) on Laplacian laziness of the double star"
+    },
+    "zh": {
+      "contribution": "冻结命题保留每个至少为四的阶数、两项连通条件和允许并列的弱不等式，并用完整特征空间的正交投影计算未归一化迹。",
+      "credit": "Amulya Mohan、Christino Tamon、Yichi Xu 与 Hanmeng Zhan 在第 8 节第 (i) 问提出该问题，在定理 5.2 给出双星图的惰性，并在定理 6.25 证明非星树的极值。随后 TrureTuring 给出十九顶点反例。",
+      "motivation": "作者询问双星图在非星树中的拉普拉斯惰性极值能否推广到图及其补图均连通的同阶简单图。",
+      "statement": "对每个整数 $n\\ge 4$，在所有本身连通且补图也连通的 $n$ 阶简单图中，双星图 $DS(n-3,1)$ 的拉普拉斯惰性是否最大？也就是说，每个这样的图 $G$ 是否都满足 $\\operatorname{tr}(G)\\le \\operatorname{tr}(DS(n-3,1))$？",
+      "title": "Mohan、Tamon、Xu 与 Zhan 的第 8 节第 (i) 问（双星图的拉普拉斯惰性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-102052-F1AB-LaplacianLazinessDoubleStarMaximum",
+  "review_scope": {
+    "boundary_cases": "At n = 4 the double star is P₄ and its complement is again a path on four vertices. At all orders a repeated eigenvalue is grouped before squaring the full projector.",
+    "correspondence": {
+      "conclusion": "Every competing graph has Laplacian laziness at most that of DS(n − 3, 1), allowing equality at the maximum.",
+      "correspondence": "Relabeling onto Fin n conjugates each Laplacian and projector by a permutation matrix, leaving the trace of the summed entrywise squares invariant. The bound is attained by the comparison graph if the proposition holds.",
+      "definitions": "Use the real Laplacian D minus A and the orthogonal projector onto each full eigenspace. Take the trace of their summed Hadamard squares. The double star has n − 3 leaves at one center and one leaf at the other.",
+      "hypotheses": "Each n is at least four. Each competing graph is finite, simple, undirected and unweighted on n vertices. The graph and its complement must both be connected.",
+      "reviewer": "site-review-E_v_GuIRbNzkDtp25r1wOIa-l-GtEzULUmDYVItMAyo",
+      "scope": "The goal is the full question in §8(i) across all eligible graphs. The tree result and the later refutation have separate attributions. The path minimum in §8(ii) and the other future-work questions are independent.",
+      "source_statement": "Amulya Mohan, Christino Tamon, Yichi Xu and Hanmeng Zhan, Laziness of Quantum Walks on Graphs, arXiv:2608.20739v1, §8(i), printed and PDF p. 46. The laziness definition is on p. 2 and the double star is defined on p. 14."
+    },
+    "dependencies": "The frozen target uses Mathlib finite simple graphs, the real Laplacian, Hermitian spectral data, matrix outer products, Hadamard multiplication and trace.",
+    "domains": "The order n is a natural number with n at least four. Graphs have carrier Fin n and the Laplacian, projections and laziness values are real.",
+    "nonvacuity": "The labeled double star is connected by its center edge. In its complement the first center is joined to the opposite leaf, which joins the first center's leaves, each adjacent to the second center.",
+    "preparer": "site-publication-d3747b5ac2f9689865d7f1269c47955bce74d828",
+    "reviewer": "site-review-E_v_GuIRbNzkDtp25r1wOIa-l-GtEzULUmDYVItMAyo",
+    "source_sha256": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb",
+    "target_digest": "c855a58bc3f4ef737e07932c5c9706808cbe7a75c38bd2421f45371f4a4db7f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amulya Mohan",
+      "Christino Tamon",
+      "Yichi Xu",
+      "Hanmeng Zhan"
+    ],
+    "locator": "arXiv:2608.20739v1, §8 (Future work), question (i), p. 46 (PDF p. 46).",
+    "path": "README.md",
+    "prior_credit": "Mohan, Tamon, Xu and Zhan posed the question. Their Theorem 5.2 computes the double star's laziness, and Theorem 6.25 gives the maximum among trees other than the star. TrureTuring's Lean refutation exhibits a connected nineteen-vertex graph whose complement is connected and whose laziness exceeds that of DS(16,1).",
+    "revision": "d3747b5ac2f9689865d7f1269c47955bce74d828",
+    "sha256": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb"
+  },
+  "source_digest": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb",
+  "sources": {
+    "README.md": {
+      "sha256": "c85ff8df0305a0198c377246ef05710693bba19895527b5f944d5559477ca2fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.LinearAlgebra.Matrix.Hadamard\n\nopen Matrix Finset\nopen scoped BigOperators Matrix\n\n/-- The orthogonal projector onto the full real Laplacian eigenspace at `θ`. -/\nprivate noncomputable def laplacianProjector {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (θ : ℝ) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = θ,\n    vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)\n\n/-- The trace of the average mixing matrix of the Laplacian quantum walk. -/\nprivate noncomputable def laplacianLaziness {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ := by\n  classical\n  let A := G.lapMatrix ℝ\n  let hA : A.IsHermitian := G.isHermitian_lapMatrix ℝ\n  exact Matrix.trace (∑ θ ∈ univ.image hA.eigenvalues,\n    laplacianProjector G θ ⊙ laplacianProjector G θ)\n\n/-- For `n ≥ 4`, the two centers are `n - 3` and `n - 2`. The first has\n`n - 3` leaves, and the second has the single leaf `n - 1`. -/\nprivate def unbalancedDoubleStar (n : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel fun i j =>\n    (i.val < n - 3 ∧ j.val = n - 3) ∨\n    (i.val = n - 3 ∧ j.val = n - 2) ∨\n    (i.val = n - 2 ∧ j.val = n - 1)\n\nprivate instance unbalancedDoubleStarDecidable (n : ℕ) :\n    DecidableRel (unbalancedDoubleStar n).Adj := by\n  unfold unbalancedDoubleStar\n  infer_instance\n\n/-- Mohan, Tamon, Xu and Zhan, arXiv:2608.20739v1, §8(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → Gᶜ.Connected → laplacianLaziness G ≤ laplacianLaziness (unbalancedDoubleStar n)\n",
+    "state": "preparing",
+    "target_digest": "c855a58bc3f4ef737e07932c5c9706808cbe7a75c38bd2421f45371f4a4db7f1"
+  },
+  "target_id": "proposition"
+}
